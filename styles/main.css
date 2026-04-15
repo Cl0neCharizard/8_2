@@ -1,0 +1,293 @@
+/* variables */
+:root {
+	--primary-color: #931420;
+	--accent-color: #f6bb73;
+	--light-accent: #fffded;
+	--light: white;
+	--dark: black;
+}
+
+/* reset */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+/* default styles */
+body {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 100%;
+	width: 80%;
+	margin: auto;
+	border: 3px solid var(--primary-color);
+}
+
+header,
+section,
+aside,
+footer {
+	padding: 1em;
+}
+
+h1,
+h2,
+h3,
+p,
+article,
+blockquote {
+	padding-bottom: .5em;
+}
+
+ul {
+	margin-left: 1em;
+}
+
+h1 {
+	font-size: 150%;
+}
+
+h2 {
+	font-size: 120%;
+}
+
+h3 {
+	font-size: 110%;
+}
+
+a:focus,
+a:hover {
+	font-style: italic;
+}
+
+/* header */
+header {
+	border-bottom: 3px solid var(--primary-color);
+	background-image: linear-gradient(
+		30deg,
+		var(--accent-color) 0%,
+		var(--light-accent) 25%,
+		var(--light) 50%,
+		var(--light-accent) 75%,
+		var(--accent-color) 100%
+	);
+	text-align: center;
+}
+
+header h2 {
+	font-size: 175%;
+	color: var(--primary-color);
+	padding-bottom: 0;
+}
+
+header h3 {
+	font-size: 130%;
+	font-style: italic;
+}
+
+header img {
+	float: left;
+	margin: 0 30px;
+	width: clamp(40px, 15%, 66px);
+}
+
+/* main */
+main {
+	clear: left;
+	display: flex;
+	flex-direction: column;
+}
+
+/* section */
+section h1 {
+	color: var(--primary-color);
+}
+
+/* article */
+article {
+	padding-top: .5em;
+	margin-bottom: .5em;
+}
+
+article img {
+	float: left;
+	margin: .25em 1em 1em 0;
+	border: 1px solid var(--dark);
+	width: min(100%, 225px);
+}
+
+/* aside */
+aside h2 {
+	color: var(--primary-color);
+}
+
+aside img {
+	margin-bottom: .9em;
+}
+
+aside blockquote {
+	font-style: italic;
+	margin-left: .5em;
+}
+
+/* footer */
+footer {
+	background-color: var(--primary-color);
+}
+
+footer p {
+	text-align: center;
+	color: var(--light);
+	padding-bottom: 0;
+}
+
+/* navigation */
+.navbar {
+	background-color: var(--primary-color);
+	position: relative;
+}
+
+.navbar ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.navbar a {
+	display: block;
+	padding: .75em 1em;
+	text-decoration: none;
+	color: var(--light);
+}
+
+.navbar a.current {
+	color: var(--accent-color);
+	font-weight: bold;
+}
+
+.navbar a.current:hover {
+	font-style: normal;
+}
+
+/* hide checkbox */
+#menu-toggle {
+	display: none;
+}
+
+/* menu button for small screens */
+.menu-btn {
+	display: block;
+	padding: .75em 1em;
+	color: var(--light);
+	background-color: var(--primary-color);
+	cursor: pointer;
+	font-size: 150%;
+	user-select: none;
+}
+
+/* hamburger symbol */
+.menu-btn::before {
+	content: "\2630";
+}
+
+/* close symbol when checked */
+#menu-toggle:checked + .menu-btn::before {
+	content: "\2715";
+}
+
+/* mobile menu */
+.menu {
+	display: none;
+	flex-direction: column;
+	margin-left: 0;
+	width: 100%;
+}
+
+/* show menu when checkbox is checked */
+#menu-toggle:checked + .menu-btn + .menu {
+	display: flex;
+}
+
+.menu li {
+	position: relative;
+}
+
+/* arrow for submenu item on small screens */
+.menu a small::after {
+	content: " \25B6";
+}
+
+/* submenu on small screens */
+.submenu {
+	display: none;
+	position: absolute;
+	top: 0;
+	left: 100%;
+	min-width: 175px;
+	background-color: var(--primary-color);
+	z-index: 1000;
+}
+
+/* show submenu on hover */
+.menu li:hover > .submenu {
+	display: block;
+}
+
+/* media query */
+@media only screen and (min-width: 620px) {
+	header {
+		text-align: left;
+	}
+
+	main {
+		flex-direction: row;
+	}
+
+	section {
+		order: 2;
+		flex-basis: 75%;
+	}
+
+	aside {
+		order: 1;
+		flex-basis: 25%;
+	}
+
+	/* hide menu button on large screens */
+	.menu-btn {
+		display: none;
+	}
+
+	/* always show menu horizontally on large screens */
+	.menu {
+		display: flex !important;
+		flex-direction: row;
+		justify-content: space-evenly;
+		flex-wrap: nowrap;
+		width: 100%;
+	}
+
+	.menu > li {
+		flex: 1;
+		text-align: center;
+	}
+
+	/* arrow changes on large screens */
+	.menu a small::after {
+		content: " \25BC";
+	}
+
+	/* submenu drops below on large screens */
+	.submenu {
+		top: 100%;
+		left: 0;
+		width: 175%;
+	}
+}
+
+And make sure your HTML nav is in this exact order:
+
+<nav class="navbar">
+	<input type="checkbox" id="menu-toggle">
+	<label for="menu-toggle" class="menu-btn"></label>
+	<ul class="menu">
